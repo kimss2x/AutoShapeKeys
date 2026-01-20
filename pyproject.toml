@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "face-shapekey-transfer"
+version = "1.0.0"
+description = "Train and transfer facial shape keys (morph targets) between meshes with identical topology"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Face ShapeKey Transfer Team"}
+]
+keywords = ["face", "mesh", "morph-targets", "shape-keys", "blender", "arkit", "viseme"]
+
+dependencies = [
+    "numpy>=1.20.0",
+    "torch>=1.9.0",
+    "trimesh>=3.9.0",
+    "pygltflib>=1.15.0",
+    "tqdm>=4.60.0",
+    "scipy>=1.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "black>=22.0",
+    "isort>=5.0",
+]
+
+[project.scripts]
+train = "src.train:main"
+infer = "src.infer:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
